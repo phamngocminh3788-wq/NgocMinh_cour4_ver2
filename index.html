@@ -3,90 +3,94 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hành Trình Khám Phá Công Nghệ - Ngọc Minh</title>
+    <title>Portfolio Responsive - Ngọc Minh</title>
     <style>
         /* ==========================================================================
-           1. MẶC ĐỊNH: CHẾ ĐỘ XEM DI ĐỘNG (MOBILE FIRST)
+           1. CẤU HÌNH MẶC ĐỊNH / CHẾ ĐỘ DI ĐỘNG (MOBILE-FIRST)
+           Không sử dụng Media Query cho phần này, sử dụng Grid 1 cột, gap 10px.
            ========================================================================== */
-        
-        /* Cấu hình cuộn mượt mà mặc định */
-        html {
-            scroll-behavior: smooth;
-        }
-
         body {
-            font-family: 'Segoe UI', Arial, sans-serif;
+            font-family: Arial, sans-serif;
             line-height: 1.6;
             padding: 20px;
-            color: #222222;
+            color: #222222; /* Tăng độ tương phản để pass WAVE Validator */
             background-color: #ffffff;
             margin: 0;
         }
 
         .intro-header {
-            margin-bottom: 25px;
+            margin-bottom: 20px;
         }
 
-        h1 {
-            font-size: 2rem;
-            margin-bottom: 8px;
-            color: #0056d2;
+        #image {
+            width: 100%;
+            height: 350px;
+            border: 4px dashed #0056d2;
+            margin: 20px 0;
+            background-color: #f0f0f0;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #444444;
+            border-radius: 8px;
+            padding: 20px;
+            box-sizing: border-box;
+            transition: background-image 0.3s ease, color 0.3s ease;
         }
 
-        h2 {
-            color: #0056d2;
-            margin-top: 30px;
-            margin-bottom: 15px;
-            border-bottom: 2px solid #0056d2;
-            padding-bottom: 5px;
-        }
-
-        /* Sử dụng lưới một cột với khoảng cách 10px theo yêu cầu */
+        /* Khởi tạo Lưới một cột với khoảng cách 10px theo yêu cầu */
         .sports-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 10px;
-            margin-top: 20px;
+            gap: 10px; 
+            margin-top: 15px;
         }
 
-        /* Thẻ figure/div bọc hình ảnh (trong bài này gọi chung là các hình/con số) */
+        /* Thẻ figure đại diện cho mỗi item */
         .sport-item {
-            background-color: #f8f9fa;
-            border: 2px solid #0056d2;
+            margin: 0;
             padding: 15px;
             text-align: center;
-            box-sizing: border-box;
-            transition: all 0.3s ease;
+            background-color: #f9f9f9;
+            border: 2px solid #dddddd;
+            border-radius: 4px;
         }
 
         .sport-img {
-            width: 100%;
-            height: 200px;
+            width: 180px;
+            height: 120px;
             object-fit: cover;
-            display: block;
-            margin: 0 auto 10px auto;
+            border-radius: 6px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: border-color 0.2s;
         }
 
-        .sport-item p {
-            margin: 0;
-            font-weight: bold;
+        .sport-img:hover {
+            border-color: #0056d2;
         }
 
         textarea {
             width: 100%;
-            height: 100px;
+            height: 80px;
             margin: 10px 0;
             padding: 10px;
-            border: 2px solid #ccc;
+            border: 1px solid #ccc;
             border-radius: 4px;
             box-sizing: border-box;
         }
 
         button {
-            padding: 10px 20px;
+            padding: 8px 16px;
             cursor: pointer;
             background-color: #0056d2;
-            color: #ffffff;
+            color: white;
             border: none;
             border-radius: 4px;
             font-weight: bold;
@@ -96,89 +100,100 @@
             background-color: #003d99;
         }
 
+        section {
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            color: #111111;
+        }
+
+        h2 {
+            color: #0056d2;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 10px;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        a {
+            color: #0056d2;
+            text-decoration: underline;
+        }
+
         /* ==========================================================================
-           2. TRUY VẤN PHƯƠNG TIỆN #1: CHẾ ĐỘ XEM MÁY TÍNH BẢNG (TABLET) >= 772px
+           2. TRUY VẤN MÁY TÍNH BẢNG (TABLET VIEW - KÍCH HOẠT Ở 772PX)
            ========================================================================== */
-        @media screen and (min-width: 772px) {
+        @media (min-width: 772px) {
             .sports-grid {
-                grid-template-columns: repeat(2, 1fr); /* Sử dụng lưới hai cột */
+                grid-template-columns: repeat(2, 1fr); /* Lưới hai cột */
             }
 
-            /* Đặt bán kính đường viền trên các hình để tạo hình tròn */
             .sport-item {
-                border-radius: 50%;
-                aspect-ratio: 1 / 1; /* Đảm bảo khung hình vuông để tạo thành hình tròn hoàn hảo */
+                border-radius: 50%; /* Đặt bán kính đường viền trên các hình tạo hình tròn */
+                aspect-ratio: 1 / 1; /* Giữ tỷ lệ vuông để bo tròn đều không bị méo */
                 display: flex;
                 flex-direction: column;
-                justify-content: center;
                 align-items: center;
-                padding: 20px;
+                justify-content: center;
             }
 
-            .sport-img {
-                width: 60%;
-                height: 60%;
-                border-radius: 50%;
-            }
-
-            /* Đặt con số cuối cùng (item thứ 3) để chiếm cả hai cột */
-            .sport-item:last-child {
+            /* Đặt con số/hình cuối cùng (phần tử thứ 3) để chiếm cả hai cột */
+            .sport-item:last-of-type {
                 grid-column: span 2;
-                aspect-ratio: auto; /* Hủy tỷ lệ vuông để trải dài hợp lý */
-                border-radius: 40px; /* Bo tròn dạng hình elip dài thay vì tròn xoe */
-            }
-            
-            .sport-item:last-child .sport-img {
-                width: 30%;
-                height: 120px;
+                aspect-ratio: auto; /* Trả lại tự động để không bị kéo quá dài */
+                border-radius: 20px; /* Bo góc nhẹ cho đẹp thay vì tròn hẳn do chiếm 2 cột */
             }
         }
 
         /* ==========================================================================
-           3. TRUY VẤN PHƯƠNG TIỆN #2: CHẾ ĐỘ XEM MÀN HÌNH LỚN (DESKTOP) >= 992px
+           3. TRUY VẤN MÀN HÌNH LỚN (DESKTOP VIEW - KÍCH HOẠT Ở 992PX)
+           Lưu ý: Tuyệt đối không sử dụng max-width trong các quy tắc bổ sung.
            ========================================================================== */
-        @media screen and (min-width: 992px) {
+        @media (min-width: 992px) {
             .sports-grid {
-                grid-template-columns: repeat(3, 1fr); /* Đổi sang cấu trúc 3 cột cơ bản */
+                grid-template-columns: repeat(3, 1fr); /* Nâng lên 3 cột để phân bổ đều */
             }
 
-            /* Xóa bán kính đường viền khỏi tất cả các hình theo yêu cầu */
-            .sport-item, .sport-item:last-child {
+            /* Xóa bán kính đường viền khỏi tất cả các hình */
+            .sport-item, .sport-item:last-of-type {
                 border-radius: 0;
-                aspect-ratio: auto;
                 grid-column: auto;
+                aspect-ratio: auto;
             }
 
-            .sport-img {
-                width: 100%;
-                height: 200px;
-                border-radius: 0;
-            }
-
-            /* Đặt mỗi con số thứ ba (phần tử số 3, 6, 9...) để chiếm cả hai cột */
-            .sport-item:nth-child(3n) {
+            /* Đặt mỗi con số/hình thứ ba (3, 6, 9...) chiếm hai cột */
+            .sport-item:nth-of-type(3n) {
                 grid-column: span 2;
             }
         }
 
         /* ==========================================================================
-           4. TRUY VẤN PHƯƠNG TIỆN #3: GIẢM CHUYỂN ĐỘNG (PREFERS-REDUCED-MOTION)
+           4. TRUY VẤN GIẢM CHUYỂN ĐỘNG (PREFERS-REDUCED-MOTION)
            ========================================================================== */
         @media (prefers-reduced-motion: reduce) {
             html {
                 scroll-behavior: auto !important; /* Xóa hành vi cuộn mượt */
             }
             
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-                scroll-behavior: auto !important;
+            * {
+                transition: none !important; /* Triệt tiêu hoàn toàn hiệu ứng chuyển động */
+                animation: none !important;
             }
         }
 
         /* ==========================================================================
-           5. TRUY VẤN PHƯƠNG TIỆN #4: CHẾ ĐỘ MÀU TỐI (PREFERS-COLOR-SCHEME: DARK)
+           5. TRUY VẤN BẢNG MÀU TỐI (PREFERS-COLOR-SCHEME: DARK)
+           Đảm bảo tỷ lệ tương phản đạt chuẩn WAVE (chữ vàng #FFD700 trên nền tối #222)
            ========================================================================== */
         @media (prefers-color-scheme: dark) {
             body {
@@ -187,20 +202,31 @@
             }
 
             h1, h2 {
-                color: #ffeb3b; /* Đổi tiêu đề sang màu sáng/vàng cho dễ nhìn */
-                border-color: #ffeb3b;
+                color: #4da3ff;
             }
 
-            /* Thay đổi màu sắc các hình theo yêu cầu cụ thể */
+            #image {
+                background-color: #1e1e1e;
+                border-color: #4da3ff;
+                color: #cccccc;
+            }
+
+            /* Các thay đổi bắt buộc cho các thẻ hình (figure/sport-item) */
             .sport-item {
-                background-color: #1e1e1e; /* Màu nền của các hình thành màu tối */
-                color: #ffeb3b;            /* Màu phông chữ thành màu nhạt hơn (màu vàng đạt chuẩn độ tương phản) */
+                background-color: #222222; /* Thay đổi màu nền của các hình thành màu tối */
+                color: #FFE600;            /* Thay đổi màu phông chữ thành màu nhạt hơn (Vàng chanh rõ nét) */
                 border-color: #000000;      /* Thay đổi màu viền của các hình thành màu đen */
             }
 
+            textarea {
+                background-color: #222222;
+                color: #ffffff;
+                border-color: #444444;
+            }
+
             button {
-                background-color: #ffeb3b;
-                color: #121212; /* Đảm bảo chữ đen trên nền vàng đạt chuẩn A11y */
+                background-color: #4da3ff;
+                color: #000000;
             }
         }
     </style>
@@ -208,54 +234,94 @@
 <body>
 
     <div class="intro-header">
-        <h1>Bản Tin Công Nghệ Mới & Ứng Dụng Kỹ Thuật</h1>
-        <p>Chào mừng bạn đến với trang nhật ký nghiên cứu và phát triển phần mềm ứng dụng.</p>
+        <h1>Portfolio Cá Nhân — Hướng Tới Công Nghệ</h1>
+        <p>Chào mừng bạn ghé thăm không gian học tập và nghiên cứu cấu trúc máy tính của mình.</p>
     </div>
 
     <section>
-        <h2>Định Hướng Nghiên Cứu Hiện Tại</h2>
-        <p>Hiện nay, việc kết hợp giữa phân tích thuật toán toán học rời rạc và lập trình hệ thống đang mở ra nhiều hướng đi mới cho các ứng dụng thực tiễn.</p>
-        <p>Trọng tâm lớn nhất nằm ở việc tối ưu hóa hiệu năng hệ thống bằng cách kiểm soát chặt chẽ bộ nhớ, cấu trúc dữ liệu và áp dụng các mô hình học sâu hiện đại.</p>
-        <p>Mục tiêu dài hạn là xây dựng các giải pháp thông minh tự động hóa cao, mang lại trải nghiệm tối ưu và thân thiện nhất cho người dùng cuối trên mọi nền tảng.</p>
+        <p><em>Trang web này được xây dựng và tối ưu hóa nhằm đáp ứng đầy đủ các tiêu chuẩn khắt khe về tính tiếp cận (Accessibility).</em></p>
+        <p>"Mục tiêu cốt lõi là làm chủ kỹ thuật thiết kế giao diện thích ứng linh hoạt và tối ưu trải nghiệm người dùng trên mọi thiết bị."</p>
+        
+        <h2>Hành trình Học tập & Định hướng</h2>
+        <p>Hiện tại, mình đang tập trung nghiên cứu sâu về kiến trúc máy tính, logic toán rời rạc và các ngôn ngữ lập trình hệ thống ở cấp độ thấp.</p>
+        <p>Đồng thời, mình cũng dành thời gian để thực hành phân tích thuật toán cấu trúc dữ liệu và tối ưu hóa hiệu năng phần mềm hệ thống.</p>
+        <p>Mục tiêu ngắn hạn của mình là hoàn thành xuất sắc các đồ án thực nghiệm và xây dựng các hệ thống quản trị dữ liệu hiệu quả, có tính ứng dụng cao.</p>
     </section>
 
     <section>
-        <h2>Các Lĩnh Vực Đang Triển Khai</h2>
-        
+        <h2>Lĩnh vực Quan tâm & Rèn luyện</h2>
+        <ul>
+            <li>Nghiên cứu kiến trúc máy tính và hợp ngữ ASM</li>
+            <li>Phát triển các mô hình học máy ứng dụng</li>
+            <li>Rèn luyện thể chất qua các bộ môn phản xạ nhanh</li>
+        </ul>
+
+        <div id="image">
+            Hãy rê chuột hoặc chạm vào hình ảnh các bộ môn phía dưới để kích hoạt khung hiển thị tương tác này.
+        </div>
+
         <div class="sports-grid">
-            <div class="sport-item">
+            <figure class="sport-item">
                 <img class="sport-img" 
-                     src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80" 
-                     alt="Mã nguồn lập trình hiển thị trên màn hình máy tính chuyên dụng">
-                <p>Phát Triển Phần Mềm</p>
-            </div>
-            
-            <div class="sport-item">
+                     src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?q=80&w=600" 
+                     alt="Hình ảnh quả bóng đá nằm trên sân cỏ xanh rực dưới ánh đèn vận động trường." 
+                     onmouseover="upDate(this)" 
+                     onmouseleave="undo()">
+                <figcaption>Rèn luyện tư duy đồng đội qua bóng đá</figcaption>
+            </figure>
+
+            <figure class="sport-item">
                 <img class="sport-img" 
-                     src="https://images.unsplash.com/photo-1677442136019-21780efad99a?auto=format&fit=crop&w=600&q=80" 
-                     alt="Mô hình đồ họa ba chiều minh họa mạng lưới trí tuệ nhân tạo">
-                <p>Trí Tuệ Nhân Tạo</p>
-            </div>
-            
-            <div class="sport-item">
+                     src="https://images.unsplash.com/photo-1534158914592-062992fbe900?q=80&w=600" 
+                     alt="Cận cảnh cây vợt bóng bàn gỗ cùng quả bóng màu cam đặt trên mặt bàn xanh tiêu chuẩn." 
+                     onmouseover="upDate(this)" 
+                     onmouseleave="undo()">
+                <figcaption>Phát triển phản xạ chớp nhoáng với bóng bàn</figcaption>
+            </figure>
+
+            <figure class="sport-item">
                 <img class="sport-img" 
-                     src="https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&fit=crop&w=600&q=80" 
-                     alt="Hệ thống các chuỗi khối dữ liệu số liên kết bảo mật mật mã hình lập phương">
-                <p>Hệ Thống Phân Tán</p>
-            </div>
+                     src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?q=80&w=600" 
+                     alt="Sân chơi pickleball ngoài trời với những đường kẻ vạch rõ ràng dưới ánh nắng." 
+                     onmouseover="upDate(this)" 
+                     onmouseleave="undo()">
+                <figcaption>Trải nghiệm xu hướng thể thao mới cùng Pickleball</figcaption>
+            </figure>
         </div>
     </section>
 
     <section>
-        <h2>Hộp Thư Đóng Góp Ý Kiến</h2>
-        <p>Ý kiến đóng góp chuyên môn luôn là cơ sở quan trọng giúp cải thiện chất lượng các sản phẩm công nghệ.</p>
-        
-        <form onsubmit="alert('Cảm ơn ý kiến đóng góp quý báu của bạn!'); return false;">
-            <label for="feedback">Nội dung câu hỏi hoặc góp ý của bạn:</label>
-            <textarea id="feedback" placeholder="Hãy để lại lời nhắn chuyên môn tại đây..."></textarea>
-            <button type="submit">Gửi Đóng Góp</button>
+        <h2>Thông tin Kênh Tương tác</h2>
+        <p><strong>Cổng thông tin nội bộ:</strong> sinhvien@fpt.edu.vn</p>
+        <p><strong>Kênh thảo luận công nghệ:</strong> tech.support@domain.com</p>
+        <p><strong>Hồ sơ năng lực trực tuyến:</strong> <a href="https://github.com" target="_blank" rel="noopener">Xem GitHub Repository</a></p>
+
+        <h2>Gửi ý kiến đóng góp hoặc câu hỏi thảo luận</h2>
+        <form onsubmit="alert('Hệ thống ghi nhận đóng góp thành công! Cảm ơn bạn.'); return false;">
+            <label id="lbl-question" for="txt-question">Nội dung câu hỏi của bạn:</label>
+            <textarea id="txt-question" placeholder="Vui lòng nhập câu hỏi hoặc ý kiến đóng góp liên quan đến cấu trúc Responsive tại đây..."></textarea>
+            <br>
+            <button type="submit">Gửi câu hỏi</button>
         </form>
     </section>
+
+    <script>
+        function upDate(previewPic) {
+            console.log("Sự kiện onmouseover đã kích hoạt thành công!");
+            console.log("Alt text của ảnh: " + previewPic.alt);
+            console.log("Source URL của ảnh: " + previewPic.src);
+            
+            let displayDiv = document.getElementById("image");
+            displayDiv.innerHTML = previewPic.alt;
+            displayDiv.style.backgroundImage = "url('" + previewPic.src + "')";
+        }
+
+        function undo() {
+            let displayDiv = document.getElementById("image");
+            displayDiv.style.backgroundImage = "url('')";
+            displayDiv.innerHTML = "Hãy rê chuột hoặc chạm vào hình ảnh các bộ môn phía dưới để kích hoạt khung hiển thị tương tác này.";
+        }
+    </script>
 
 </body>
 </html>
