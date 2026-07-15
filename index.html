@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hành Trình Khám Phá Công Nghệ - Ngọc Minh</title>
+    <style>
+        /* ==========================================================================
+           1. MẶC ĐỊNH: CHẾ ĐỘ XEM DI ĐỘNG (MOBILE FIRST)
+           ========================================================================== */
+        
+        /* Cấu hình cuộn mượt mà mặc định */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            padding: 20px;
+            color: #222222;
+            background-color: #ffffff;
+            margin: 0;
+        }
+
+        .intro-header {
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            color: #0056d2;
+        }
+
+        h2 {
+            color: #0056d2;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #0056d2;
+            padding-bottom: 5px;
+        }
+
+        /* Sử dụng lưới một cột với khoảng cách 10px theo yêu cầu */
+        .sports-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        /* Thẻ figure/div bọc hình ảnh (trong bài này gọi chung là các hình/con số) */
+        .sport-item {
+            background-color: #f8f9fa;
+            border: 2px solid #0056d2;
+            padding: 15px;
+            text-align: center;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        .sport-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            margin: 0 auto 10px auto;
+        }
+
+        .sport-item p {
+            margin: 0;
+            font-weight: bold;
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            margin: 10px 0;
+            padding: 10px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+            background-color: #0056d2;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #003d99;
+        }
+
+        /* ==========================================================================
+           2. TRUY VẤN PHƯƠNG TIỆN #1: CHẾ ĐỘ XEM MÁY TÍNH BẢNG (TABLET) >= 772px
+           ========================================================================== */
+        @media screen and (min-width: 772px) {
+            .sports-grid {
+                grid-template-columns: repeat(2, 1fr); /* Sử dụng lưới hai cột */
+            }
+
+            /* Đặt bán kính đường viền trên các hình để tạo hình tròn */
+            .sport-item {
+                border-radius: 50%;
+                aspect-ratio: 1 / 1; /* Đảm bảo khung hình vuông để tạo thành hình tròn hoàn hảo */
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                padding: 20px;
+            }
+
+            .sport-img {
+                width: 60%;
+                height: 60%;
+                border-radius: 50%;
+            }
+
+            /* Đặt con số cuối cùng (item thứ 3) để chiếm cả hai cột */
+            .sport-item:last-child {
+                grid-column: span 2;
+                aspect-ratio: auto; /* Hủy tỷ lệ vuông để trải dài hợp lý */
+                border-radius: 40px; /* Bo tròn dạng hình elip dài thay vì tròn xoe */
+            }
+            
+            .sport-item:last-child .sport-img {
+                width: 30%;
+                height: 120px;
+            }
+        }
+
+        /* ==========================================================================
+           3. TRUY VẤN PHƯƠNG TIỆN #2: CHẾ ĐỘ XEM MÀN HÌNH LỚN (DESKTOP) >= 992px
+           ========================================================================== */
+        @media screen and (min-width: 992px) {
+            .sports-grid {
+                grid-template-columns: repeat(3, 1fr); /* Đổi sang cấu trúc 3 cột cơ bản */
+            }
+
+            /* Xóa bán kính đường viền khỏi tất cả các hình theo yêu cầu */
+            .sport-item, .sport-item:last-child {
+                border-radius: 0;
+                aspect-ratio: auto;
+                grid-column: auto;
+            }
+
+            .sport-img {
+                width: 100%;
+                height: 200px;
+                border-radius: 0;
+            }
+
+            /* Đặt mỗi con số thứ ba (phần tử số 3, 6, 9...) để chiếm cả hai cột */
+            .sport-item:nth-child(3n) {
+                grid-column: span 2;
+            }
+        }
+
+        /* ==========================================================================
+           4. TRUY VẤN PHƯƠNG TIỆN #3: GIẢM CHUYỂN ĐỘNG (PREFERS-REDUCED-MOTION)
+           ========================================================================== */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto !important; /* Xóa hành vi cuộn mượt */
+            }
+            
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* ==========================================================================
+           5. TRUY VẤN PHƯƠNG TIỆN #4: CHẾ ĐỘ MÀU TỐI (PREFERS-COLOR-SCHEME: DARK)
+           ========================================================================== */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: #121212;
+                color: #e0e0e0;
+            }
+
+            h1, h2 {
+                color: #ffeb3b; /* Đổi tiêu đề sang màu sáng/vàng cho dễ nhìn */
+                border-color: #ffeb3b;
+            }
+
+            /* Thay đổi màu sắc các hình theo yêu cầu cụ thể */
+            .sport-item {
+                background-color: #1e1e1e; /* Màu nền của các hình thành màu tối */
+                color: #ffeb3b;            /* Màu phông chữ thành màu nhạt hơn (màu vàng đạt chuẩn độ tương phản) */
+                border-color: #000000;      /* Thay đổi màu viền của các hình thành màu đen */
+            }
+
+            button {
+                background-color: #ffeb3b;
+                color: #121212; /* Đảm bảo chữ đen trên nền vàng đạt chuẩn A11y */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="intro-header">
+        <h1>Bản Tin Công Nghệ Mới & Ứng Dụng Kỹ Thuật</h1>
+        <p>Chào mừng bạn đến với trang nhật ký nghiên cứu và phát triển phần mềm ứng dụng.</p>
+    </div>
+
+    <section>
+        <h2>Định Hướng Nghiên Cứu Hiện Tại</h2>
+        <p>Hiện nay, việc kết hợp giữa phân tích thuật toán toán học rời rạc và lập trình hệ thống đang mở ra nhiều hướng đi mới cho các ứng dụng thực tiễn.</p>
+        <p>Trọng tâm lớn nhất nằm ở việc tối ưu hóa hiệu năng hệ thống bằng cách kiểm soát chặt chẽ bộ nhớ, cấu trúc dữ liệu và áp dụng các mô hình học sâu hiện đại.</p>
+        <p>Mục tiêu dài hạn là xây dựng các giải pháp thông minh tự động hóa cao, mang lại trải nghiệm tối ưu và thân thiện nhất cho người dùng cuối trên mọi nền tảng.</p>
+    </section>
+
+    <section>
+        <h2>Các Lĩnh Vực Đang Triển Khai</h2>
+        
+        <div class="sports-grid">
+            <div class="sport-item">
+                <img class="sport-img" 
+                     src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80" 
+                     alt="Mã nguồn lập trình hiển thị trên màn hình máy tính chuyên dụng">
+                <p>Phát Triển Phần Mềm</p>
+            </div>
+            
+            <div class="sport-item">
+                <img class="sport-img" 
+                     src="https://images.unsplash.com/photo-1677442136019-21780efad99a?auto=format&fit=crop&w=600&q=80" 
+                     alt="Mô hình đồ họa ba chiều minh họa mạng lưới trí tuệ nhân tạo">
+                <p>Trí Tuệ Nhân Tạo</p>
+            </div>
+            
+            <div class="sport-item">
+                <img class="sport-img" 
+                     src="https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&fit=crop&w=600&q=80" 
+                     alt="Hệ thống các chuỗi khối dữ liệu số liên kết bảo mật mật mã hình lập phương">
+                <p>Hệ Thống Phân Tán</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Hộp Thư Đóng Góp Ý Kiến</h2>
+        <p>Ý kiến đóng góp chuyên môn luôn là cơ sở quan trọng giúp cải thiện chất lượng các sản phẩm công nghệ.</p>
+        
+        <form onsubmit="alert('Cảm ơn ý kiến đóng góp quý báu của bạn!'); return false;">
+            <label for="feedback">Nội dung câu hỏi hoặc góp ý của bạn:</label>
+            <textarea id="feedback" placeholder="Hãy để lại lời nhắn chuyên môn tại đây..."></textarea>
+            <button type="submit">Gửi Đóng Góp</button>
+        </form>
+    </section>
+
+</body>
+</html>
